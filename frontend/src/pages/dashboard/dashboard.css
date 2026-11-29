@@ -1,0 +1,10 @@
+.dashboardLayout {
+    display: grid;
+    grid-template-columns: 195px minmax(0, 1fr);
+    min-height: 100vh;
+    background-color: #e6e7f09d;
+}
+
+.dashboardContent {
+    padding: 24px;
+}

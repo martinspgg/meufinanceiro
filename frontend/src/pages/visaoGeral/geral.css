@@ -1,0 +1,64 @@
+.geralContainer {
+    container-type: inline-size;
+}
+
+.geralContent,
+.geralResumo,
+.geralDetalhes,
+.geralColuna {
+    display: grid;
+    gap: 14px;
+}
+
+.geralContent {
+    margin-top: 18px;
+}
+
+.geralResumo {
+    grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
+}
+
+.geralDetalhes {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+.cardsContent {
+    min-width: 0;
+    min-height: 116px;
+    border: 1px solid #e2e4ef;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.geralDetalhes .cardsContent {
+    min-height: 158px;
+}
+
+.geralDetalhes .cardsContent4 {
+    min-height: 340px;
+}
+
+.geralDetalhes .cardsContent5 {
+    min-height: 270px;
+}
+
+.geralDetalhes .cardsContent7 {
+    min-height: 252px;
+}
+
+.geralDetalhes .cardsContent8 {
+    min-height: 184px;
+}
+
+@container (max-width: 720px) {
+    .geralDetalhes {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@container (max-width: 520px) {
+    .geralResumo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

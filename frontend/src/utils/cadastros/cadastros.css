@@ -1,0 +1,83 @@
+.cadastros {
+    --cadastros-roxo: #603de6;
+    --cadastros-borda: #e2e4ef;
+    container-type: inline-size;
+    color: #19223a;
+    font-family: system-ui, sans-serif;
+}
+
+.cadastrosCard {
+    display: grid;
+    gap: 14px;
+    padding: 17px;
+    border: 1px solid var(--cadastros-borda);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 3px 10px #19223a06;
+}
+
+.cadastrosOpcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cadastrosForm {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+}
+
+.cadastrosCampos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.cadastrosCampos label {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.cadastrosCampos input,
+.cadastrosCampos select,
+.cadastrosCard button {
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--cadastros-borda);
+    border-radius: 7px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.cadastrosCampos input,
+.cadastrosCampos select {
+    width: 100%;
+    min-width: 0;
+}
+
+.cadastrosCard button {
+    cursor: pointer;
+}
+
+.cadastrosOpcoes button[aria-pressed='true'],
+.cadastrosCard .cadastrosSalvar {
+    border-color: var(--cadastros-roxo);
+    background: var(--cadastros-roxo);
+    color: #fff;
+    font-weight: 650;
+}
+
+.cadastrosCard :focus-visible {
+    outline: 2px solid var(--cadastros-roxo);
+    outline-offset: 2px;
+}
+
+@container (max-width: 550px) {
+    .cadastrosCampos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

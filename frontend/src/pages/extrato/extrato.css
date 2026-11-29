@@ -1,0 +1,123 @@
+.extrato {
+    --extrato-roxo: #603de6;
+    --extrato-borda: #e2e4ef;
+    container-type: inline-size;
+    color: #19223a;
+    font-family: system-ui, sans-serif;
+}
+
+.extratoCabecalho,
+.extratoAcoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.extratoCabecalho {
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.extratoCabecalho h1 {
+    font-size: clamp(26px, 4cqi, 36px);
+    letter-spacing: -0.035em;
+}
+
+.extratoCard,
+.extratoPopup {
+    padding: 17px;
+    border: 1px solid var(--extrato-borda);
+    border-radius: 13px;
+    background: #fff;
+}
+
+.extratoFiltros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.extratoFiltros label {
+    display: grid;
+    gap: 6px;
+}
+
+.extratoFiltros select,
+.extratoAcoes input,
+.extratoNovo,
+.extratoFechar {
+    min-height: 46px;
+    padding: 8px 12px;
+    border: 1px solid var(--extrato-borda);
+    border-radius: 7px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.extratoNovo {
+    border-color: var(--extrato-roxo);
+    background: var(--extrato-roxo);
+    color: #fff;
+    font-weight: 650;
+}
+
+.extratoNovo,
+.extratoFechar {
+    cursor: pointer;
+}
+
+.extratoContagem {
+    margin: 16px 0 4px;
+    color: #536079;
+}
+
+.extratoTabela {
+    overflow-x: auto;
+}
+
+.extratoTabela table {
+    width: 100%;
+    min-width: 450px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.extratoTabela th {
+    padding: 10px 8px;
+    background: #f5f5fb;
+    color: #536079;
+    font-weight: 500;
+}
+
+.extratoTabela th:last-child {
+    text-align: right;
+}
+
+.extratoTabela td {
+    padding: 24px 8px;
+    border-top: 1px solid var(--extrato-borda);
+    color: #536079;
+    text-align: center;
+}
+
+.extratoPopup {
+    width: min(960px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: clamp(16px, 3vw, 32px);
+    overflow: auto;
+    color: inherit;
+}
+
+.extratoPopup::backdrop {
+    background: #19223a80;
+}
+
+@container (max-width: 540px) {
+    .extratoFiltros {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
