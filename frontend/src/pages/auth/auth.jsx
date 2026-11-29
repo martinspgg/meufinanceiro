@@ -5,10 +5,35 @@ import "./auth.css"
 function Auth() {
     const navigate = useNavigate()
     const [mostrarSenha, setMostrarSenha] = useState(false)
+    const [erro, setErro] = useState("")
 
-    function entrar(event) {
+    async function entrar(event) {
         event.preventDefault()
-        navigate('/dashboard')
+        setErro("")
+
+        const dados = new FormData(event.currentTarget)
+
+        try {
+            const resposta = await fetch("/api/login", {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: dados.get('usr'),
+                    senha: dados.get('pass')
+                }),
+            })
+
+            if (!resposta.ok) {
+                const mensagem = resposta.status === 401
+                    ? 'E-mail ou senha inválidos.'
+                    : 'Não foi possível entrar.'
+                setErro(mensagem)
+                return
+            }
+            navigate('/dashboard', { replace: true })
+        } catch {
+            setErro('Não foi possível conectar ao servidor.')
+        }
     }
 
     return (
@@ -40,6 +65,7 @@ function Auth() {
                         </div>
 
                         <button type="submit" className="btn-entrar">Entrar</button>
+                        {erro && <p role="alert">{erro}</p>}
                     </form>
 
                     <p className="authSignup">
